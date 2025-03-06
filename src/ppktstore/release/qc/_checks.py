@@ -106,7 +106,7 @@ class LabelsArePrintableAsciiCheck(PhenopacketAuditor):
     """
     Check that the labels consist of printable basic ASCII characters.
 
-    The permissible characters include those in range `[\x21-\x7E]`.
+    The permissible characters include those in range `[\x20-\x7E]` (inclusive).
     """
 
     def make_id(self) -> str:
@@ -152,7 +152,7 @@ class LabelsArePrintableAsciiCheck(PhenopacketAuditor):
         forbidden = set()
         for char in value:
             u_code_point = ord(char)
-            if 0x21 <= u_code_point <= 0x7E:
+            if 0x20 <= u_code_point <= 0x7E:
                 pass
             else:
                 forbidden.add(char)

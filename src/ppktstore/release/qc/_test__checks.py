@@ -17,7 +17,7 @@ class TestOnlyWhitelistedCharactersCheck:
         [
             ("!123abcABC~", "No errors or warnings were found"),
             ("abc", "No errors or warnings were found"),
-            (" abc", "` abc` includes forbidden character(s): ` `"),
+            (" abc", "No errors or warnings were found"),
             ("\x7Fabc", "`\x7Fabc` includes forbidden character(s): `\x7F`"),
         ]
     )
