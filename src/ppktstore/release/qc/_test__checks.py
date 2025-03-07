@@ -4,37 +4,75 @@ import pytest
 
 from phenopackets.schema.v2.phenopackets_pb2 import Phenopacket
 from stairval.notepad import create_notepad
-from ._checks import LabelsArePrintableAsciiCheck
+from ._checks import LabelsAreBasicPrintableCharactersCheck
 
 
-class TestOnlyWhitelistedCharactersCheck:
+class TestLabelsAreBasicPrintableCharactersCheck:
     @pytest.fixture(scope="class")
-    def checker(self) -> LabelsArePrintableAsciiCheck:
-        return LabelsArePrintableAsciiCheck()
+    def checker(self) -> LabelsAreBasicPrintableCharactersCheck:
+        return LabelsAreBasicPrintableCharactersCheck()
 
     @pytest.mark.parametrize(
         "val, expected",
         [
-            ("!123abcABC~", "No errors or warnings were found"),
+            ("!123abcABC~_-^'`", "No errors or warnings were found"),
+            ("abc", "No errors or warnings were found"),
             ("abc", "No errors or warnings were found"),
             (" abc", "No errors or warnings were found"),
-            ("\x7Fabc", "`\x7Fabc` includes forbidden character(s): `\x7F`"),
+            ("\x7Fabc", "`\x7Fabc` includes forbidden character: `\x7F`"),
         ]
     )
     def test_phenopacket(
         self,
-        checker: LabelsArePrintableAsciiCheck,
+        checker: LabelsAreBasicPrintableCharactersCheck,
         val: str,
         expected: str,
     ):
         notepad = create_notepad("top")
         pp = Phenopacket()
         pp.id = val
-        
+
         checker.audit(pp, notepad)
 
         buf = io.StringIO()
         notepad.summarize(file=buf)
         msg = buf.getvalue()
         assert expected in msg
-        
+
+    @pytest.mark.parametrize(
+        "val, expected",
+        [
+            ('α', True),
+            ('Α', True),
+            ('ς', True),  # sigma final form
+            ('Ω', True),
+            ('ω', True),
+        ]
+    )
+    def test__is_basic_greek(
+        self,
+        val: str,
+        expected: bool,
+    ):
+        u_code_point = ord(val)
+        assert LabelsAreBasicPrintableCharactersCheck._is_basic_greek(u_code_point) == expected
+
+    @pytest.mark.parametrize(
+        "val, expected",
+        [
+            ('Ä', True),
+            ('ä', True),
+            ('Ö', True),
+            ('ö', True),
+            ('Ü', True),
+            ('ü', True),
+            ('ß', True),
+        ]
+    )
+    def test__is_latin1_supplement(
+        self,
+        val: str,
+        expected: bool,
+    ):
+        u_code_point = ord(val)
+        assert LabelsAreBasicPrintableCharactersCheck._is_latin1_supplement(u_code_point) == expected

@@ -1,6 +1,6 @@
 from ._api import PhenopacketStoreAuditor
 from ._checks import DefaultPhenopacketStoreAuditor, UniqueIdsCheck
-from ._checks import LabelsArePrintableAsciiCheck
+from ._checks import LabelsAreBasicPrintableCharactersCheck
 
 
 def configure_qc_checker() -> PhenopacketStoreAuditor:
@@ -8,7 +8,7 @@ def configure_qc_checker() -> PhenopacketStoreAuditor:
         UniqueIdsCheck(),
     )
     phenopacket_checks = (
-        LabelsArePrintableAsciiCheck(),
+        LabelsAreBasicPrintableCharactersCheck(),
     )
     return DefaultPhenopacketStoreAuditor(
         store_checks=store_checks,

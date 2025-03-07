@@ -102,11 +102,24 @@ class NoUnwantedCharactersCheck(PhenopacketAuditor):
             notepad.add_error(f"`{value}` includes forbidden character(s): `{val}`")
 
 
-class LabelsArePrintableAsciiCheck(PhenopacketAuditor):
+class LabelsAreBasicPrintableCharactersCheck(PhenopacketAuditor):
     """
-    Check that the labels consist of printable basic ASCII characters.
+    Check that the labels consist of basic printable characters.
 
-    The permissible characters include those in range `[\x20-\x7E]` (inclusive).
+    The checked labels include:
+    - `subject | id`
+    - `diseases | disease | term | label`
+    - `interpretations | id`
+    - `interpretations | diagnosis | disease | label`
+    - `meta_data | external_references | description`
+
+    The allowed printable characters include:
+    - basic ASCII values (those in range [\u0020 - \u007E])
+    - basic Greek letters ([\u0391 - \u03A9] or [\u03B1 - \u03C9])
+    - latin extended A unicode block
+    - latin 1 supplement ([\u00C0 - \u00FF])
+
+    All other unicode characters will be highlighted for rejection.
     """
 
     def make_id(self) -> str:
@@ -152,14 +165,35 @@ class LabelsArePrintableAsciiCheck(PhenopacketAuditor):
         forbidden = set()
         for char in value:
             u_code_point = ord(char)
-            if 0x20 <= u_code_point <= 0x7E:
-                pass
-            else:
+            if not (
+                self._is_basic_ascii(u_code_point)
+                or self._is_basic_greek(u_code_point)
+                or self._is_latin_extended_a(u_code_point)
+                or self._is_latin1_supplement(u_code_point)
+            ):
                 forbidden.add(char)
-        
+
         if forbidden:
             val = ", ".join(forbidden)
-            notepad.add_error(f"`{value}` includes forbidden character(s): `{val}`")
+            character = "character" if len(forbidden) == 1 else "characters"
+            notepad.add_error(f"`{value}` includes forbidden {character}: `{val}`")
+
+    @staticmethod
+    def _is_basic_ascii(u_code_point: int) -> bool:
+        # return 0x20 <= u_code_point <= 0x2E or 0x30 <= u_code_point <= 0x7E
+        return 0x20 <= u_code_point <= 0x7E
+
+    @staticmethod
+    def _is_basic_greek(u_code_point: int) -> bool:
+        return 0x0391 <= u_code_point <= 0x03A9 or 0x03B1 <= u_code_point <= 0x03C9
+
+    @staticmethod
+    def _is_latin_extended_a(u_code_point: int) -> bool:
+        return 0x0100 <= u_code_point <= 0x0148 or 0x014A <= u_code_point <= 0x017F
+
+    @staticmethod
+    def _is_latin1_supplement(u_code_point: int) -> bool:
+        return 0x00C0 <= u_code_point <= 0x00FF
 
 
 class DefaultPhenopacketStoreAuditor(PhenopacketStoreAuditor):
