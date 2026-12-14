@@ -5,3 +5,11 @@ ppktstore.validation package
    :members:
    :show-inheritance:
    :undoc-members:
+
+Subpackages
+-----------
+
+.. toctree::
+   :maxdepth: 2
+
+   ppktstore.validation.auditor
