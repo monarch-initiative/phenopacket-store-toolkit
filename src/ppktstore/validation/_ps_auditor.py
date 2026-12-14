@@ -1,18 +1,17 @@
 import typing
 
 import hpotk
-
-from phenosentry.auditor import PhenopacketAuditor, CohortAuditor
+from .auditor import LabelsAreBasicPrintableCharactersAuditor
+from phenosentry.auditor import CohortAuditor, PhenopacketAuditor
+from phenosentry.auditor.cohort import UniqueIdsAuditor
 from phenosentry.auditor.phenopacket import (
-    NoUnwantedCharactersAuditor,
-    HpoTermIsDefinedAuditor,
+    AnnotationInconsistencyAuditor,
     DeprecatedTermIdAuditor,
+    ExcludedAnnotationPropagationAuditor,
+    HpoTermIsDefinedAuditor,
     PhenotypicAbnormalityAuditor,
     PresentAnnotationPropagationAuditor,
-    ExcludedAnnotationPropagationAuditor,
-    AnnotationInconsistencyAuditor,
 )
-from phenosentry.auditor.cohort import UniqueIdsAuditor
 from stairval import Auditor
 from stairval.notepad import Notepad
 
@@ -31,7 +30,7 @@ class PhenopacketStoreAuditor(Auditor[PhenopacketStore]):
         """
         The default auditor checks that each phenopacket meets the criteria of the following auditors:
 
-        * :class:`phenosentry.auditor.phenopacket.NoUnwantedCharactersAuditor`
+        * :class:`ppktstore.validation.auditor.LabelsAreBasicPrintableCharactersAuditor`
         * :class:`phenosentry.auditor.phenopacket.HpoTermIsDefinedAuditor`
         * :class:`phenosentry.auditor.phenopacket.DeprecatedTermIdAuditor`
         * :class:`phenosentry.auditor.phenopacket.PhenotypicAbnormalityAuditor`
@@ -48,7 +47,7 @@ class PhenopacketStoreAuditor(Auditor[PhenopacketStore]):
         ]
 
         phenopacket_auditors = [
-            NoUnwantedCharactersAuditor.no_whitespace(),
+            LabelsAreBasicPrintableCharactersAuditor(),
             HpoTermIsDefinedAuditor(hpo),
             DeprecatedTermIdAuditor(hpo),
             PhenotypicAbnormalityAuditor(hpo),
