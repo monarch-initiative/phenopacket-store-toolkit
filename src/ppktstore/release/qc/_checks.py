@@ -78,12 +78,8 @@ class NoUnwantedCharactersCheck(PhenopacketAuditor):
         for i, interpretation in enumerate(item.interpretations):
             id_pad = interpretation_pad.add_subsection("id")
             self._check_unwanted_characters(interpretation.id, id_pad)
-            _, _, label_pad = interpretation_pad.add_subsections(
-                "diagnosis", "disease", "label"
-            )
-            self._check_unwanted_characters(
-                interpretation.diagnosis.disease.label, label_pad
-            )
+            _, _, label_pad = interpretation_pad.add_subsections("diagnosis", "disease", "label")
+            self._check_unwanted_characters(interpretation.diagnosis.disease.label, label_pad)
 
         # PubMed title
         _, ers_pad = notepad.add_subsections("meta_data", "external_references")
@@ -114,10 +110,10 @@ class LabelsAreBasicPrintableCharactersCheck(PhenopacketAuditor):
     - `meta_data | external_references | description`
 
     The allowed printable characters include:
-    - basic ASCII values (those in range [\u0020 - \u007E])
-    - basic Greek letters ([\u0391 - \u03A9] or [\u03B1 - \u03C9])
+    - basic ASCII values (those in range [\u0020 - \u007e])
+    - basic Greek letters ([\u0391 - \u03a9] or [\u03b1 - \u03c9])
     - latin extended A unicode block
-    - latin 1 supplement ([\u00C0 - \u00FF])
+    - latin 1 supplement ([\u00c0 - \u00ff])
 
     All other unicode characters will be highlighted for rejection.
     """
@@ -144,12 +140,8 @@ class LabelsAreBasicPrintableCharactersCheck(PhenopacketAuditor):
         for i, interpretation in enumerate(item.interpretations):
             id_pad = interpretation_pad.add_subsection("id")
             self._check_label(interpretation.id, id_pad)
-            _, _, label_pad = interpretation_pad.add_subsections(
-                "diagnosis", "disease", "label"
-            )
-            self._check_label(
-                interpretation.diagnosis.disease.label, label_pad
-            )
+            _, _, label_pad = interpretation_pad.add_subsections("diagnosis", "disease", "label")
+            self._check_label(interpretation.diagnosis.disease.label, label_pad)
 
         # PubMed title
         _, ers_pad = notepad.add_subsections("meta_data", "external_references")
@@ -204,9 +196,7 @@ class DefaultPhenopacketStoreAuditor(PhenopacketStoreAuditor):
     ):
         self._store_checks = tuple(store_checks)
         self._pp_checks = tuple(phenopacket_checks)
-        self._id = (
-            "[" + ", ".join(check.make_id() for check in self._store_checks) + "]"
-        )
+        self._id = "[" + ", ".join(check.make_id() for check in self._store_checks) + "]"
 
     def audit(
         self,

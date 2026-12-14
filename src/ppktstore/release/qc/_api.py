@@ -2,9 +2,9 @@ import abc
 import typing
 
 from phenopackets.schema.v2.phenopackets_pb2 import Phenopacket
+from stairval import Auditor
 
 from ppktstore.model import PhenopacketStore
-from stairval import Auditor
 
 T = typing.TypeVar("T")
 """
@@ -12,9 +12,7 @@ Any `T`
 """
 
 
-class PhenopacketStoreAuditorMixin(
-    typing.Generic[T], Auditor[T], metaclass=abc.ABCMeta
-):
+class PhenopacketStoreAuditorMixin(typing.Generic[T], Auditor[T], metaclass=abc.ABCMeta):
     @abc.abstractmethod
     def make_id(self) -> str:
         """
@@ -23,13 +21,9 @@ class PhenopacketStoreAuditorMixin(
         pass
 
 
-class PhenopacketStoreAuditor(
-    PhenopacketStoreAuditorMixin[PhenopacketStore], metaclass=abc.ABCMeta
-):
+class PhenopacketStoreAuditor(PhenopacketStoreAuditorMixin[PhenopacketStore], metaclass=abc.ABCMeta):
     pass
 
 
-class PhenopacketAuditor(
-    PhenopacketStoreAuditorMixin[Phenopacket], metaclass=abc.ABCMeta
-):
+class PhenopacketAuditor(PhenopacketStoreAuditorMixin[Phenopacket], metaclass=abc.ABCMeta):
     pass

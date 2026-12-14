@@ -4,12 +4,8 @@ from ._checks import LabelsAreBasicPrintableCharactersCheck
 
 
 def configure_qc_checker() -> PhenopacketStoreAuditor:
-    store_checks = (
-        UniqueIdsCheck(),
-    )
-    phenopacket_checks = (
-        LabelsAreBasicPrintableCharactersCheck(),
-    )
+    store_checks = (UniqueIdsCheck(),)
+    phenopacket_checks = (LabelsAreBasicPrintableCharactersCheck(),)
     return DefaultPhenopacketStoreAuditor(
         store_checks=store_checks,
         phenopacket_checks=phenopacket_checks,

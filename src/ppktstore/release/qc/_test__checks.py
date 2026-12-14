@@ -19,8 +19,8 @@ class TestLabelsAreBasicPrintableCharactersCheck:
             ("abc", "No errors or warnings were found"),
             ("abc", "No errors or warnings were found"),
             (" abc", "No errors or warnings were found"),
-            ("\x7Fabc", "`\x7Fabc` includes forbidden character: `\x7F`"),
-        ]
+            ("\x7fabc", "`\x7fabc` includes forbidden character: `\x7f`"),
+        ],
     )
     def test_phenopacket(
         self,
@@ -42,12 +42,12 @@ class TestLabelsAreBasicPrintableCharactersCheck:
     @pytest.mark.parametrize(
         "val, expected",
         [
-            ('α', True),
-            ('Α', True),
-            ('ς', True),  # sigma final form
-            ('Ω', True),
-            ('ω', True),
-        ]
+            ("α", True),
+            ("Α", True),
+            ("ς", True),  # sigma final form
+            ("Ω", True),
+            ("ω", True),
+        ],
     )
     def test__is_basic_greek(
         self,
@@ -60,14 +60,14 @@ class TestLabelsAreBasicPrintableCharactersCheck:
     @pytest.mark.parametrize(
         "val, expected",
         [
-            ('Ä', True),
-            ('ä', True),
-            ('Ö', True),
-            ('ö', True),
-            ('Ü', True),
-            ('ü', True),
-            ('ß', True),
-        ]
+            ("Ä", True),
+            ("ä", True),
+            ("Ö", True),
+            ("ö", True),
+            ("Ü", True),
+            ("ü", True),
+            ("ß", True),
+        ],
     )
     def test__is_latin1_supplement(
         self,
