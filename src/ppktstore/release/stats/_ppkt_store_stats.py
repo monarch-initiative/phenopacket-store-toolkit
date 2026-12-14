@@ -42,14 +42,10 @@ class PPKtStoreStats:
         for _, row in df.iterrows():
             gene = row["gene"]
             disease_id = row["disease_id"]
-            allele_1 = row["allele_1"]
-            allele_2 = row["allele_2"]
             genes_to_ppkt_d[gene] += 1
             diseases_to_ppkt_id[disease_id] += 1
             genes_to_disease_d[gene].add(disease_id)
-            unique_alleles.add(allele_1)
-            if allele_2 is not None and allele_2.startswith("NM_"):
-                unique_alleles.add(allele_2)
+            unique_alleles.update(filter(lambda a: a.startswith("NM_"), row["alleles"]))
         stats_d = dict()
         stats_d["version"] = version
         stats_d["phenopackets"] = len(df)
