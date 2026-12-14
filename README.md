@@ -32,7 +32,7 @@ from ppktstore.registry import configure_phenopacket_registry
 registry = configure_phenopacket_registry()
 
 with registry.open_phenopacket_store(release="0.1.18") as ps:
-   phenopackets = list(ps.iter_cohort_phenopackets("SUOX"))
+    phenopackets = list(ps.iter_cohort_phenopackets("SUOX"))
 
 assert len(phenopackets) == 35
 ```
