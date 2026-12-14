@@ -1,16 +1,16 @@
 import io
 
 import pytest
-
 from phenopackets.schema.v2.phenopackets_pb2 import Phenopacket
 from stairval.notepad import create_notepad
-from ._checks import LabelsAreBasicPrintableCharactersCheck
+
+from ._ps_auditor import LabelsAreBasicPrintableCharactersAuditor
 
 
-class TestLabelsAreBasicPrintableCharactersCheck:
+class TestLabelsAreBasicPrintableCharactersAuditor:
     @pytest.fixture(scope="class")
-    def checker(self) -> LabelsAreBasicPrintableCharactersCheck:
-        return LabelsAreBasicPrintableCharactersCheck()
+    def checker(self) -> LabelsAreBasicPrintableCharactersAuditor:
+        return LabelsAreBasicPrintableCharactersAuditor()
 
     @pytest.mark.parametrize(
         "val, expected",
@@ -19,12 +19,12 @@ class TestLabelsAreBasicPrintableCharactersCheck:
             ("abc", "No errors or warnings were found"),
             ("abc", "No errors or warnings were found"),
             (" abc", "No errors or warnings were found"),
-            ("\x7fabc", "`\x7fabc` includes forbidden character: `\x7f`"),
+            ("\x7fabc", "`\x7fabc` includes forbidden character: '\x7f' (U+007F)"),
         ],
     )
     def test_phenopacket(
         self,
-        checker: LabelsAreBasicPrintableCharactersCheck,
+        checker: LabelsAreBasicPrintableCharactersAuditor,
         val: str,
         expected: str,
     ):
@@ -55,7 +55,7 @@ class TestLabelsAreBasicPrintableCharactersCheck:
         expected: bool,
     ):
         u_code_point = ord(val)
-        assert LabelsAreBasicPrintableCharactersCheck._is_basic_greek(u_code_point) == expected
+        assert LabelsAreBasicPrintableCharactersAuditor._is_basic_greek(u_code_point) == expected
 
     @pytest.mark.parametrize(
         "val, expected",
@@ -75,4 +75,4 @@ class TestLabelsAreBasicPrintableCharactersCheck:
         expected: bool,
     ):
         u_code_point = ord(val)
-        assert LabelsAreBasicPrintableCharactersCheck._is_latin1_supplement(u_code_point) == expected
+        assert LabelsAreBasicPrintableCharactersAuditor._is_latin1_supplement(u_code_point) == expected
