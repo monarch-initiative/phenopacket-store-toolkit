@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ppktstore.registry._api &mdash; phenopacket-store-toolkit 0.1.6.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/phenopacket-store-toolkit.css?v=a9fa5eb9" />
 
@@ -15,8 +15,8 @@
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=6332dbee"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -88,19 +88,19 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">ppktstore.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">PhenopacketStore</span>
 
 
-<span class="n">SEMVER_VERSION_PT</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;v?(?P&lt;major&gt;\d+)(\.(?P&lt;minor&gt;\d+))?(\.(?P&lt;patch&gt;\d+))?&quot;</span><span class="p">)</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="n">SEMVER_VERSION_PT</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"v?(?P&lt;major&gt;\d+)(\.(?P&lt;minor&gt;\d+))?(\.(?P&lt;patch&gt;\d+))?"</span><span class="p">)</span>
+<span class="sd">"""</span>
 <span class="sd">Pattern for matching basic semantic versioning tags such as `v0.1.2`, `1.2.3`, `1`, or `1.2`.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <div class="viewcode-block" id="PhenopacketStoreReleaseService">
 <a class="viewcode-back" href="../../../apidocs/ppktstore.registry.html#ppktstore.registry.PhenopacketStoreReleaseService">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PhenopacketStoreReleaseService</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">abc</span><span class="o">.</span><span class="n">ABCMeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    `PhenopacketStoreReleaseService` knows how to fetch</span>
 <span class="sd">    the Phenopacket Store release tags (e.g. `0.1.18`).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="PhenopacketStoreReleaseService.fetch_tags">
 <a class="viewcode-back" href="../../../apidocs/ppktstore.registry.html#ppktstore.registry.PhenopacketStoreReleaseService.fetch_tags">[docs]</a>
@@ -108,9 +108,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">fetch_tags</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Fetch sequence of Phenopacket Store release tags.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 </div>
 
@@ -119,10 +119,10 @@
 <div class="viewcode-block" id="RemotePhenopacketStoreService">
 <a class="viewcode-back" href="../../../apidocs/ppktstore.registry.html#ppktstore.registry.RemotePhenopacketStoreService">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RemotePhenopacketStoreService</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">abc</span><span class="o">.</span><span class="n">ABCMeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    `RemotePhenopacketStoreService` knows how to open a :class:`typing.BinaryIO`</span>
 <span class="sd">    for reading content of a particular Phenopacket Store `release`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="RemotePhenopacketStoreService.fetch_resource">
 <a class="viewcode-back" href="../../../apidocs/ppktstore.registry.html#ppktstore.registry.RemotePhenopacketStoreService.fetch_resource">[docs]</a>
@@ -131,12 +131,12 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">release</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">io</span><span class="o">.</span><span class="n">BufferedIOBase</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Open a connection for reading bytes of the remote resource.</span>
 
 <span class="sd">        :param release: a `str` with the desired Phenopacket Store release.</span>
 <span class="sd">        :return: a binary IO for reading the Phenopacket Store data.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 </div>
 
@@ -145,11 +145,11 @@
 <div class="viewcode-block" id="PhenopacketStoreZipAdaptor">
 <a class="viewcode-back" href="../../../apidocs/ppktstore.registry.html#ppktstore.registry.PhenopacketStoreZipAdaptor">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PhenopacketStoreZipAdaptor</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A context manager for handling opening and closing of the Phenopacket Store release ZIP handle.</span>
 
 <span class="sd">    Phenopackets are loaded in a lazy fashion - no phenopackets are loaded upon store opening.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -165,7 +165,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_zip_file</span> <span class="o">=</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">PhenopacketStore</span><span class="o">.</span><span class="n">from_release_zip</span><span class="p">(</span>
             <span class="n">zip_file</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_zip_file</span><span class="p">,</span>
-            <span class="n">strategy</span><span class="o">=</span><span class="s2">&quot;lazy&quot;</span><span class="p">,</span>
+            <span class="n">strategy</span><span class="o">=</span><span class="s2">"lazy"</span><span class="p">,</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc_value</span><span class="p">,</span> <span class="n">exc_traceback</span><span class="p">):</span>
@@ -178,13 +178,13 @@
 <div class="viewcode-block" id="PhenopacketStoreRegistry">
 <a class="viewcode-back" href="../../../apidocs/ppktstore.registry.html#ppktstore.registry.PhenopacketStoreRegistry">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PhenopacketStoreRegistry</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    `PhenopacketStoreRegistry` manages Phenopacket Store releases on a local system.</span>
 
 <span class="sd">    The registry fetches a ZIP archive with a specific version of Phenopacket Store</span>
 <span class="sd">    (or the *latest* version) from GitHub and stores it in a data directory.</span>
 <span class="sd">    Any subsequent openings of Phenopacket Store will use the local ZIP file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -194,7 +194,7 @@
     <span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
-        <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">data_dir</span><span class="p">),</span> <span class="s2">&quot;`data_dir` must point to a directory&quot;</span>
+        <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">data_dir</span><span class="p">),</span> <span class="s2">"`data_dir` must point to a directory"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_data_dir</span> <span class="o">=</span> <span class="n">data_dir</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">release_service</span><span class="p">,</span> <span class="n">PhenopacketStoreReleaseService</span><span class="p">)</span>
@@ -209,25 +209,25 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">release</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PhenopacketStoreZipAdaptor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Open Phenopacket Store.</span>
 
 <span class="sd">        Provides an adaptor object that should be used as a context manager to ensure proper resource cleanup.</span>
 
 <span class="sd">        **Example**</span>
 
-<span class="sd">        Let&#39;s load all phenopackets of the *SUOX* cohort from the `0.1.18` release of Phenopacket Store:</span>
+<span class="sd">        Let's load all phenopackets of the *SUOX* cohort from the `0.1.18` release of Phenopacket Store:</span>
 
 <span class="sd">        &gt;&gt;&gt; from ppktstore.registry import configure_phenopacket_registry</span>
 <span class="sd">        &gt;&gt;&gt; registry = configure_phenopacket_registry()</span>
-<span class="sd">        &gt;&gt;&gt; with registry.open_phenopacket_store(release=&quot;0.1.18&quot;) as ps:  # doctest: +SKIP</span>
-<span class="sd">        ...   phenopackets = list(ps.iter_cohort_phenopackets(&quot;SUOX&quot;))</span>
+<span class="sd">        &gt;&gt;&gt; with registry.open_phenopacket_store(release="0.1.18") as ps:  # doctest: +SKIP</span>
+<span class="sd">        ...   phenopackets = list(ps.iter_cohort_phenopackets("SUOX"))</span>
 <span class="sd">        &gt;&gt;&gt; len(phenopackets)  # doctest: +SKIP</span>
 <span class="sd">        35</span>
 
 <span class="sd">        :param release: a `str` with Phenopacket Store release tag (e.g. `0.1.18`) or `None`</span>
 <span class="sd">          if the *latest* release should be loaded.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">release</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">release</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fetch_latest_release_if_missing</span><span class="p">()</span>
 
@@ -237,10 +237,10 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">fpath_ps_release_zip</span><span class="p">):</span>
             <span class="n">fdir_ps</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">fpath_ps_release_zip</span><span class="p">)</span>
             <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">fdir_ps</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_remote_ps_service</span><span class="o">.</span><span class="n">fetch_resource</span><span class="p">(</span><span class="n">release</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">fpath_ps_release_zip</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh_ps</span><span class="p">:</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_remote_ps_service</span><span class="o">.</span><span class="n">fetch_resource</span><span class="p">(</span><span class="n">release</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">fpath_ps_release_zip</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh_ps</span><span class="p">:</span>
                 <span class="n">fh_ps</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Stored the ontology at </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fpath_ps_release_zip</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Stored the ontology at </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">fpath_ps_release_zip</span><span class="p">)</span>
 
         <span class="c1"># Provide PS adaptor</span>
         <span class="k">return</span> <span class="n">PhenopacketStoreZipAdaptor</span><span class="p">(</span><span class="n">fpath_ps_release_zip</span><span class="p">)</span></div>
@@ -251,9 +251,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">clear</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Clear all Phenopacket Store releases.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">to_delete</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_data_dir</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">to_delete</span><span class="p">:</span>
@@ -270,7 +270,7 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">release</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Resolve the path of a specific Phenopacket Store release within the registry.</span>
 
 <span class="sd">        Note, the path points to the location of the release ZIP in the local filesystem.</span>
@@ -280,29 +280,29 @@
 
 <span class="sd">        &gt;&gt;&gt; from ppktstore.registry import configure_phenopacket_registry</span>
 <span class="sd">        &gt;&gt;&gt; registry = configure_phenopacket_registry()</span>
-<span class="sd">        &gt;&gt;&gt; registry.resolve_registry_path(release=&#39;0.1.18&#39;)  # doctest: +SKIP</span>
-<span class="sd">        pathlib.Path(&#39;/home/user/.phenopacket-store/0.1.18.zip&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; registry.resolve_registry_path(release='0.1.18')  # doctest: +SKIP</span>
+<span class="sd">        pathlib.Path('/home/user/.phenopacket-store/0.1.18.zip')</span>
 
 <span class="sd">        :param release: an optional `str` with the desired PS release (if `None`, the latest release will be provided).</span>
 <span class="sd">        :return: a path to the PS release file.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">release</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># Fetch the latest release tag, assuming the lexicographic tag sort order.</span>
             <span class="n">release</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fetch_latest_release_if_missing</span><span class="p">()</span>
 
-        <span class="k">return</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_data_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">release</span><span class="si">}</span><span class="s2">.zip&quot;</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_data_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">release</span><span class="si">}</span><span class="s2">.zip"</span><span class="p">))</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_fetch_latest_release_if_missing</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Retrieve the latest Phenopacket Store release tag.</span>
 
 <span class="sd">        :return: a `str` with the latest release tag</span>
 <span class="sd">        :raises ValueError` if unable to retrieve the latest release tag from the release service</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># Fetch the latest release tag, assuming the lexicographic tag sort order.</span>
         <span class="n">tags</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_release_service</span><span class="o">.</span><span class="n">fetch_tags</span><span class="p">())</span>
@@ -312,18 +312,18 @@
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">tag</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tags</span><span class="p">):</span>
             <span class="n">matcher</span> <span class="o">=</span> <span class="n">SEMVER_VERSION_PT</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">matcher</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">major</span> <span class="o">=</span> <span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">&quot;major&quot;</span><span class="p">)</span>
-                <span class="n">minor</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">&quot;minor&quot;</span><span class="p">))</span> <span class="k">if</span> <span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">&quot;minor&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">0</span>
-                <span class="n">patch</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">&quot;patch&quot;</span><span class="p">))</span> <span class="k">if</span> <span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">&quot;patch&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">0</span>
+                <span class="n">major</span> <span class="o">=</span> <span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"major"</span><span class="p">)</span>
+                <span class="n">minor</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"minor"</span><span class="p">))</span> <span class="k">if</span> <span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"minor"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">0</span>
+                <span class="n">patch</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"patch"</span><span class="p">))</span> <span class="k">if</span> <span class="n">matcher</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"patch"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">0</span>
                 <span class="n">current</span> <span class="o">=</span> <span class="p">(</span><span class="n">major</span><span class="p">,</span> <span class="n">minor</span><span class="p">,</span> <span class="n">patch</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">latest_components</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">current</span> <span class="o">&gt;</span> <span class="n">latest_components</span><span class="p">:</span>
                     <span class="n">latest_components</span> <span class="o">=</span> <span class="n">current</span>
                     <span class="n">latest_tag_idx</span> <span class="o">=</span> <span class="n">i</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Skipping the release tag </span><span class="si">%s</span><span class="s2"> that does not match semantic versioning&quot;</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Skipping the release tag </span><span class="si">%s</span><span class="s2"> that does not match semantic versioning"</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">latest_tag_idx</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unable to retrieve the latest tag&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unable to retrieve the latest tag"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">tags</span><span class="p">[</span><span class="n">latest_tag_idx</span><span class="p">]</span></div>
 
 </pre></div>

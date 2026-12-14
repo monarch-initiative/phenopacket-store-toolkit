@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ppktstore.registry._config &mdash; phenopacket-store-toolkit 0.1.6.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/phenopacket-store-toolkit.css?v=a9fa5eb9" />
 
@@ -15,8 +15,8 @@
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=6332dbee"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -100,7 +100,7 @@
     <span class="n">release_service</span><span class="p">:</span> <span class="n">PhenopacketStoreReleaseService</span> <span class="o">=</span> <span class="n">GitHubPhenopacketStoreReleaseService</span><span class="p">(),</span>
     <span class="n">remote_phenopacket_store_service</span><span class="p">:</span> <span class="n">RemotePhenopacketStoreService</span> <span class="o">=</span> <span class="n">GitHubRemotePhenopacketStoreService</span><span class="p">(),</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PhenopacketStoreRegistry</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A function for getting default :class:`PhenopacketStoreRegistry`.</span>
 
 <span class="sd">    :param store_dir: path to the directory for storing the registry data</span>
@@ -109,7 +109,7 @@
 <span class="sd">      By default, the tags are fetched from GitHub REST API.</span>
 <span class="sd">    :param remote_phenopacket_store_service: a service for getting Phenopacket Store ZIP release data.</span>
 <span class="sd">      By default, the data is obtained from GitHub REST API.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">store_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">store_dir</span> <span class="o">=</span> <span class="n">get_default_ontology_store_dir</span><span class="p">()</span>
     <span class="k">else</span><span class="p">:</span>
@@ -118,7 +118,7 @@
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">store_dir</span><span class="p">,</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">):</span>
             <span class="k">pass</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`store_dir` must be a `str` or `pathlib.Path`&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"`store_dir` must be a `str` or `pathlib.Path`"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">store_dir</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">PhenopacketStoreRegistry</span><span class="p">(</span>
@@ -127,25 +127,25 @@
             <span class="n">remote_phenopacket_store_service</span><span class="o">=</span><span class="n">remote_phenopacket_store_service</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`store_dir` must point to an existing directory&quot;</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"`store_dir` must point to an existing directory"</span><span class="p">)</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_default_ontology_store_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get a platform specific absolute path to the data directory.</span>
 
 <span class="sd">    The data directory points to `$HOME/.phenopacket-store` on UNIX and `$HOME/phenopacket-store` on Windows.</span>
 <span class="sd">    The folder is created if it does not exist.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">ps</span> <span class="o">=</span> <span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="s2">&quot;(linux)|(darwin)&quot;</span><span class="p">,</span> <span class="n">ps</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">):</span>
-        <span class="n">store_dir_name</span> <span class="o">=</span> <span class="s2">&quot;.phenopacket-store&quot;</span>
-    <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="s2">&quot;windows&quot;</span><span class="p">,</span> <span class="n">ps</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">):</span>
-        <span class="n">store_dir_name</span> <span class="o">=</span> <span class="s2">&quot;phenopacket-store&quot;</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="s2">"(linux)|(darwin)"</span><span class="p">,</span> <span class="n">ps</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">):</span>
+        <span class="n">store_dir_name</span> <span class="o">=</span> <span class="s2">".phenopacket-store"</span>
+    <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="s2">"windows"</span><span class="p">,</span> <span class="n">ps</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">):</span>
+        <span class="n">store_dir_name</span> <span class="o">=</span> <span class="s2">"phenopacket-store"</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported platform </span><span class="si">{</span><span class="n">ps</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported platform </span><span class="si">{</span><span class="n">ps</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">dir_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">(),</span> <span class="n">store_dir_name</span><span class="p">)</span>
 

@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Load Phenopacket Store &mdash; phenopacket-store-toolkit 0.1.6.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../_static/phenopacket-store-toolkit.css?v=a9fa5eb9" />
 
@@ -16,8 +16,8 @@
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=6332dbee"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=6dbb43f8"></script>
     <script src="../_static/js/theme.js"></script>
@@ -103,8 +103,8 @@ and for phenopacket I/O.</p>
 By default, the registry stores the release ZIP files at <code class="docutils literal notranslate"><span class="pre">$HOME/.phenopacket-store</span></code> for Unix,
 or <code class="docutils literal notranslate"><span class="pre">$HOME/phenopacket-store</span></code> for Windows.</p>
 <p>Now let’s load the phenopackets.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">registry</span><span class="o">.</span><span class="n">open_phenopacket_store</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s2">&quot;0.1.18&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">ps</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">phenopackets</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ps</span><span class="o">.</span><span class="n">iter_cohort_phenopackets</span><span class="p">(</span><span class="s2">&quot;SUOX&quot;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">registry</span><span class="o">.</span><span class="n">open_phenopacket_store</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s2">"0.1.18"</span><span class="p">)</span> <span class="k">as</span> <span class="n">ps</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">phenopackets</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ps</span><span class="o">.</span><span class="n">iter_cohort_phenopackets</span><span class="p">(</span><span class="s2">"SUOX"</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">phenopackets</span><span class="p">)</span>
 <span class="go">35</span>
 </pre></div>
@@ -120,9 +120,9 @@ and we collect them into a list.</p>
 <h2>Export a phenopacket cohort<a class="headerlink" href="#export-a-phenopacket-cohort" title="Link to this heading"></a></h2>
 <p>Phenopackets of a cohort can easily be exported into a directory for further processing.
 The export is implemented on the <a class="reference internal" href="../apidocs/ppktstore.model.html#ppktstore.model.CohortInfo" title="ppktstore.model.CohortInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">CohortInfo</span></code></a> class of the Phenopacket Store API:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">outdir</span> <span class="o">=</span> <span class="s2">&quot;dev/SUOX&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">registry</span><span class="o">.</span><span class="n">open_phenopacket_store</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s2">&quot;0.1.18&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">ps</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">cohort</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">cohort_for_name</span><span class="p">(</span><span class="s2">&quot;SUOX&quot;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">outdir</span> <span class="o">=</span> <span class="s2">"dev/SUOX"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">registry</span><span class="o">.</span><span class="n">open_phenopacket_store</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s2">"0.1.18"</span><span class="p">)</span> <span class="k">as</span> <span class="n">ps</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">cohort</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">cohort_for_name</span><span class="p">(</span><span class="s2">"SUOX"</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="n">cohort</span><span class="o">.</span><span class="n">export_phenopackets_to_directory</span><span class="p">(</span><span class="n">outdir</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -132,23 +132,23 @@ Then we export the phenopackets into a directory (e.g. <code class="docutils lit
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">paths</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">outdir</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">paths</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
-<span class="go">[&#39;PMID_36303223_individual_10_PMID_12112661.json&#39;,</span>
-<span class="go"> &#39;PMID_36303223_individual_11_PMID_12112661.json&#39;,</span>
-<span class="go"> &#39;PMID_36303223_individual_12_PMID_12112661.json&#39;,</span>
-<span class="go"> &#39;PMID_36303223_individual_13_PMID_12112661.json&#39;,</span>
-<span class="go"> &#39;PMID_36303223_individual_14_PMID_11825068.json&#39;]</span>
+<span class="go">['PMID_36303223_individual_10_PMID_12112661.json',</span>
+<span class="go"> 'PMID_36303223_individual_11_PMID_12112661.json',</span>
+<span class="go"> 'PMID_36303223_individual_12_PMID_12112661.json',</span>
+<span class="go"> 'PMID_36303223_individual_13_PMID_12112661.json',</span>
+<span class="go"> 'PMID_36303223_individual_14_PMID_11825068.json']</span>
 </pre></div>
 </div>
 <p>By default, the phenopackets are stored in JSON format. However, Protobuf wire format is also supported:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">registry</span><span class="o">.</span><span class="n">open_phenopacket_store</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s2">&quot;0.1.18&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">ps</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">cohort</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">cohort_for_name</span><span class="p">(</span><span class="s2">&quot;SUOX&quot;</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="n">cohort</span><span class="o">.</span><span class="n">export_phenopackets_to_directory</span><span class="p">(</span><span class="n">outdir</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;pb&quot;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">registry</span><span class="o">.</span><span class="n">open_phenopacket_store</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s2">"0.1.18"</span><span class="p">)</span> <span class="k">as</span> <span class="n">ps</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">cohort</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">cohort_for_name</span><span class="p">(</span><span class="s2">"SUOX"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">cohort</span><span class="o">.</span><span class="n">export_phenopackets_to_directory</span><span class="p">(</span><span class="n">outdir</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"pb"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">outdir</span><span class="p">))[:</span><span class="mi">5</span><span class="p">]</span>
-<span class="go">[&#39;PMID_36303223_individual_10_PMID_12112661.pb&#39;,</span>
-<span class="go"> &#39;PMID_36303223_individual_11_PMID_12112661.pb&#39;,</span>
-<span class="go"> &#39;PMID_36303223_individual_12_PMID_12112661.pb&#39;,</span>
-<span class="go"> &#39;PMID_36303223_individual_13_PMID_12112661.pb&#39;,</span>
-<span class="go"> &#39;PMID_36303223_individual_14_PMID_11825068.pb&#39;]</span>
+<span class="go">['PMID_36303223_individual_10_PMID_12112661.pb',</span>
+<span class="go"> 'PMID_36303223_individual_11_PMID_12112661.pb',</span>
+<span class="go"> 'PMID_36303223_individual_12_PMID_12112661.pb',</span>
+<span class="go"> 'PMID_36303223_individual_13_PMID_12112661.pb',</span>
+<span class="go"> 'PMID_36303223_individual_14_PMID_11825068.pb']</span>
 </pre></div>
 </div>
 <p>We use the <code class="docutils literal notranslate"><span class="pre">format</span></code> option to export phenopackets as Protobuf files.</p>
